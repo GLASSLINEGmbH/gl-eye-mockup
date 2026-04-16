@@ -1,0 +1,1 @@
+import{aJ as s}from"./BreadcrumbSeparator.vue_vue_type_script_setup_true_lang-B0eJ2z4a.js";import{d as t,b as r,f as l,S as n,w as p,D as c,o as d}from"./app-D0emzFhl.js";const _=t({__name:"DialogClose",props:{asChild:{type:Boolean},as:{}},setup(o){const a=o;return(e,f)=>(d(),r(l(s),n({"data-slot":"dialog-close"},a),{default:p(()=>[c(e.$slots,"default")]),_:3},16))}});export{_};

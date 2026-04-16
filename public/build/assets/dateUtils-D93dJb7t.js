@@ -1,0 +1,1 @@
+function s(t=new Date){return t.toISOString().split("T")[0]}function o(t=new Date){const e=t.getTimezoneOffset()*6e4;return new Date(t.getTime()-e).toISOString().slice(0,16)}function i(t){const e=new Date,n=new Date,a=parseInt(t,10);return isNaN(a)||n.setDate(e.getDate()-a),{start:s(n),end:s(e)}}export{o as f,i as g};

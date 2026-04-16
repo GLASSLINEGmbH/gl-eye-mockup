@@ -1,0 +1,23 @@
+export default {
+    "addToOffer": "Dodaj u ponudu",
+    "catalog": "Katalog",
+    "categories": "Kategorije",
+    "generalCategories": "Glavne kategorije",
+    "loadFailed": "Učitavanje nije uspelo",
+    "noCategoriesAvailable": "Nema dostupnih kategorija",
+    "noCategoriesFound": "Nisu pronađene kategorije",
+    "noProductsFound": "Nisu pronađeni proizvodi",
+    "noSystemsAvailable": "Nema dostupnih sistema",
+    "product": "Proizvod",
+    "products": "Proizvodi",
+    "retrying": "Pokušavam ponovo",
+    "searchVariants": "Pretraga varijanti...",
+    "sku": "SKU",
+    "system": "Sistem",
+    "systems": "Sistemi",
+    "tryDifferentFilters": "Molimo pokušajte sa drugim filterima",
+    "unit": "Jedinica",
+    "variant": "Varijanta",
+    "variantPlural": "Varijante",
+    "viewDetails": "Prikaži detalje"
+};

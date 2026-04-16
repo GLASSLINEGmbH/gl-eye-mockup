@@ -1,0 +1,1 @@
+import{a}from"./utils-CjFIbXa0.js";import{d as n,j as o,n as r,f as t,o as l}from"./app-D0emzFhl.js";const d=n({__name:"Skeleton",props:{class:{}},setup(s){const e=s;return(c,m)=>(l(),o("div",{"data-slot":"skeleton",class:r(t(a)("animate-pulse rounded-md bg-primary/10",e.class))},null,2))}});export{d as _};

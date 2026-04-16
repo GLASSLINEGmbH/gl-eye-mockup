@@ -1,0 +1,91 @@
+services:
+    mcp:
+        build:
+            context: .
+            dockerfile: Dockerfile
+        container_name: laravel_mcp
+        depends_on:
+            db:
+                condition: service_healthy
+        working_dir: /var/www/html
+        volumes:
+            - './:/var/www/html'
+        environment:
+            - APP_ENV=local
+            - APP_DEBUG=true
+            - DB_CONNECTION=mysql
+            - DB_HOST=host.docker.internal
+            - DB_PORT=3306
+            - DB_DATABASE=pandadoc_replica
+            - DB_USERNAME=root
+            - DB_PASSWORD=NewStrongPass!123
+        extra_hosts:
+            - "host.docker.internal:host-gateway"
+        entrypoint:
+            - /bin/sh
+            - '-c'
+        command: "\"if [ ! -d vendor ]; then
+
+            \  echo 'Installing Composer dependencies...' &&
+
+            \  composer install --no-interaction --prefer-dist
+
+            fi && echo 'Starting Container for Laravel Boost MCP...' && tail -f /dev/null\"\n"
+        ports:
+            - '8080:8080'
+        networks:
+            - appnet
+    nominatim:
+        image: mediagis/nominatim:4.4
+        container_name: nominatim
+        ports:
+            - "8081:8080"
+        entrypoint: /bin/bash /custom_start.sh
+        user: root
+        environment:
+            # PBF URLs are handled in start.sh
+            - PBF_URL=
+            - REPLICATION_URL=
+            - IMPORT_WIKIPEDIA=false
+            - NOMINATIM_PASSWORD=secret
+            - THREADS=4
+        volumes:
+            - nominatim-data:/var/lib/postgresql/14/main
+            - ./docker/nominatim/start.sh:/custom_start.sh
+        shm_size: 1gb
+        networks:
+            - appnet
+    db:
+        image: 'mysql:8.0'
+        container_name: laravel_db
+        environment:
+            MYSQL_DATABASE: laravel
+            MYSQL_ROOT_PASSWORD: secret
+            MYSQL_ALLOW_EMPTY_PASSWORD: 'no'
+        ports:
+            - '3306:3306'
+        volumes:
+            - 'db_data:/var/lib/mysql'
+        networks:
+            - appnet
+        healthcheck:
+            test:
+                - CMD
+                - mysqladmin
+                - ping
+                - '-h'
+                - localhost
+                - '-u'
+                - root
+                - '-psecret'
+            interval: 10s
+            timeout: 5s
+            retries: 5
+            start_period: 30s
+volumes:
+    db_data: null
+    nominatim-data: null
+
+networks:
+    appnet:
+        driver: bridge

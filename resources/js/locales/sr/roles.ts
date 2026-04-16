@@ -1,0 +1,50 @@
+export default {
+    "title": "Upravljanje ulogama",
+    "description": "Upravljajte korisničkim ulogama i dozvolama.",
+    "createRole": "Kreiraj ulogu",
+    "editRole": "Uredi ulogu",
+    "deleteRole": "Obriši ulogu",
+    "roleName": "Ime uloge",
+    "roleDescription": "Opis",
+    "permissions": "Dozvole",
+    "users": "Korisnici",
+    "type": "Tip",
+    "systemRole": "Sistem",
+    "customRole": "Prilagođeno",
+    "createDialogTitle": "Kreiraj novu ulogu",
+    "createDialogDescription": "Definišite novu ulogu i dodelite dozvole.",
+    "editDialogTitle": "Uredi ulogu",
+    "editDialogDescription": "Izmenite detalje uloge i dozvole.",
+    "deleteConfirm": "Da li ste sigurni da želite da obrišete ovu ulogu?",
+    "systemRoleWarning": "Sistemske uloge se ne mogu brisati.",
+    "messages": {
+        "created": "Uloga uspešno kreirana.",
+        "updated": "Uloga uspešno ažurirana.",
+        "deleted": "Uloga uspešno obrisana."
+    },
+    "permissionGroups": {
+        "users": "Korisnici",
+        "roles": "Uloge",
+        "catalog": "Katalog",
+        "customers": "Kupci",
+        "offers": "Ponude",
+        "orders": "Porudžbine",
+        "contact-partners": "Kontakt osobe",
+        "terms-packages": "Paketi uslova",
+        "reference-data": "Referentni podaci",
+        "leads": "Lidovi",
+        "maps": "Mape"
+    },
+    "permissionLabels": {
+        "view-any": "Pregled",
+        "create": "Kreiranje",
+        "update": "Ažuriranje",
+        "delete": "Brisanje",
+        "invite": "Pozivanje",
+        "manage-products": "Upravljanje proizvodima",
+        "manage-categories": "Upravljanje kategorijama",
+        "manage-pricing": "Upravljanje cenama",
+        "manage": "Upravljanje",
+        "translate": "Prevođenje"
+    }
+};

@@ -1,0 +1,1 @@
+import{a as e}from"./utils-CjFIbXa0.js";import{d as o,j as n,n as r,f as l,D as c,o as i}from"./app-D0emzFhl.js";const d=o({__name:"AlertTitle",props:{class:{}},setup(t){const s=t;return(a,m)=>(i(),n("div",{"data-slot":"alert-title",class:r(l(e)("col-start-2 line-clamp-1 min-h-4 font-medium tracking-tight",s.class))},[c(a.$slots,"default")],2))}});export{d as _};
